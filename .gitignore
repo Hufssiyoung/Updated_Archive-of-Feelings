@@ -1,0 +1,54 @@
+# ===== Secrets (절대 커밋 금지) =====
+.env
+.env.*
+!.env.example
+frontend/.env.local
+frontend/.env.*.local
+
+# ===== Python =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ===== Node / Frontend =====
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+dist-ssr/
+*.local
+
+# ===== ML 모델 (download_model.py 로 복구) =====
+model/
+backend/model/
+
+# ===== 런타임 데이터 / DB =====
+*.db
+backend/local.db
+backend/chroma_db/
+
+# ===== OS / Editor =====
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== 프로젝트 제외 (내부 문서/테스트) =====
+backend/test/
+document/FAQ.json
+/fixing_plan.md
+/friendly_counselor_plan.md
+/memory_explorer_stop_plan.md
+/supabase_migration_plan.md
+/*.pdf
+
+# ===== Claude Code 로컬 설정 =====
+.claude/
