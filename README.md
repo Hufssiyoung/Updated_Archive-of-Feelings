@@ -59,6 +59,19 @@ AI 기반 감정 일기 서비스입니다. 사용자가 작성한 일기를 한
 
 ---
 
+## 🚧 진행 중: 백엔드 DB의 Supabase 이전
+
+현재 데이터는 **로컬 파일**(SQLite `local.db` + ChromaDB `chroma_db/`)에 저장되지만, 배포·재배포를 단순화하기 위해 **Supabase(PostgreSQL)로 이전을 준비 중**입니다.
+
+- **목표:** 로컬 파일 의존 제거 → 백엔드 stateless 화 → 영구 볼륨 없이 배포 가능
+- **관계형 데이터** (`users`, `diary_entries`, `doctor_records`): SQLite → Supabase Postgres로 이전. `storage.py`의 데이터 접근 함수와 `main.py` 라우터의 직접 SQL을 Supabase 클라이언트 호출로 교체합니다.
+- **벡터 데이터** (ChromaDB): 1차로는 배포 시작 시 Postgres의 일기를 **재색인하는 캐시**로 유지하고, 추후 pgvector 완전 전환을 검토합니다.
+- **인증:** 평문 비밀번호 방식을 Supabase Auth(JWT)로 교체하는 작업을 후속 과제로 계획하고 있습니다. (프론트엔드는 이미 `@supabase/supabase-js` 기반)
+
+> 이전 완료 전까지는 위 [설치 절차](#-설치-및-실행)대로 로컬 SQLite/ChromaDB로 동작합니다. 백엔드용 `SUPABASE_URL` / `SUPABASE_KEY` 환경변수 자리는 미리 준비되어 있습니다.
+
+---
+
 ## 📁 프로젝트 구조
 
 ```
