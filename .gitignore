@@ -43,12 +43,13 @@ logs/
 
 # ===== 프로젝트 제외 (내부 문서/테스트) =====
 backend/test/
-document/FAQ.json
+document/*
 /fixing_plan.md
 /friendly_counselor_plan.md
 /memory_explorer_stop_plan.md
 /supabase_migration_plan.md
 /*.pdf
+
 
 # ===== Claude Code 로컬 설정 =====
 .claude/
